@@ -2,6 +2,14 @@
 
 开放数学问题的研究记录与可复现验证。首批材料来自 Claude Opus 5.6（High）闭卷测试，题目选自 [Left to Solve](https://lefttosolve.com/)。**这里只验证了部分结果，并未解决两个原问题。**
 
+## 优先研究项：[mo-500021](https://lefttosolve.com/api/problems/mo-500021) · 未解决
+
+[连续 Ramsey 数差分不等式](Ramsey/ConsecutiveDifferences/Research.md) 的下一步是用 Lean 补全 $t=4$ 的证明。此时只有 $a=b=3$，目标是 $2R(3,4)\le R(4,4)+R(2,4)$。
+
+- [x] [Paley17.lean](Ramsey/ConsecutiveDifferences/Paley17.lean)：验证 17 个顶点的染色不含单色 $K_4$。
+- [ ] 将染色引理接入平台的 Ramsey 数定义，推出 $R(4,4)\ge18$。
+- [ ] 形式化 $R(3,4)\le9$ 并完成 $t=4$ 特例。一般情形仍待证明。
+
 ## Ramsey theory
 
 The strongest reproducible result here is an explicit colouring of the edges of $K_{42}$ with no monochromatic $K_5$. This reproduces the known lower bound $R(5,5)\ge 43$ (Exoo, 1989). We make no claim of novelty.
