@@ -1,0 +1,88 @@
+DONE: Reproducible witness for the known Exoo bound R(5,5)>=43, not an improved bound or an exact solution. Claude Opus 5.6 reconstructed a circulant with a periodic repair; no novelty claimed. Vertices 0..41. This Python checks all 850668 five-sets (independently enumerated locally; zero monochromatic). Counts by number of blue edges 0..10: 0,5779,30216,96581,189444,225526,176657,90810,29227,6428,0.
+from itertools import combinations as C
+def blue(i,j): # i<j
+    d=j-i
+    return min(d,43-d) in {5,6,8,9,10,12,13,16,18,21} or (d==2 and i%9 in (1,3,5,8))
+assert all(len({blue(i,j) for i,j in C(s,2)})==2 for s in C(range(42),5))
+
+Lean 4.36 Std, locally checked SUBLEMMAS only. flips_ok covers the distance-2 flip windows and pair offsets, not the full colouring. Separate reusable ramsey_step gives the weaker classical upper bound 50 conditional on the oriented R(4,5)<=25 hypothesis; it does not improve the literature. Both from Claude Opus 5.6.
+import Std
+
+def InA (a : Nat) : Prop :=
+  a % 9 = 1 ∨ a % 9 = 3 ∨ a % 9 = 5 ∨ a % 9 = 8
+
+def isD (n : Nat) : Bool :=
+  [5,6,8,9,10,12,13,16,18,21,22,25,27,30,31,33,34,35,37,38].contains n
+
+theorem offset : ∀ t : Fin 40,
+    isD t.val = true → isD (t.val + 2) = true → isD (t.val - 2) = true →
+    t.val = 8 ∨ t.val = 10 ∨ t.val = 33 ∨ t.val = 35 := by
+  decide +kernel
+
+theorem flips_ok :
+    (∀ i : Nat, InA i ∨ InA (i + 1) ∨ InA (i + 2)) ∧
+    (∀ a b : Nat, InA a → InA b → a < b → b ≤ 39 →
+      ¬ (isD (b - a) = true ∧ isD (b - a + 2) = true ∧
+         isD (b - a - 2) = true)) := by
+  constructor
+  · intro i
+    unfold InA
+    omega
+  · intro a b ha hb hab hb39 h
+    obtain ⟨h1, h2, h3⟩ := h
+    have hlt : b - a < 40 := by omega
+    have key : b - a = 8 ∨ b - a = 10 ∨ b - a = 33 ∨ b - a = 35 :=
+      offset ⟨b - a, hlt⟩ h1 h2 h3
+    unfold InA at ha hb
+    omega
+
+#print axioms flips_ok
+
+
+def Mono {V : Type} (c : V → V → Bool) (b : Bool) (K : List V) : Prop :=
+  K.Pairwise (fun x y => c x y = b)
+
+theorem filter_split {V : Type} (p : V → Bool) (S : List V) :
+    (S.filter p).length + (S.filter (fun x => !p x)).length = S.length := by
+  induction S with
+  | nil => rfl
+  | cons a S ih =>
+    cases h : p a <;> simp [List.filter_cons, h] <;> omega
+
+theorem ramsey_step {V : Type} (c : V → V → Bool)
+    (H : ∀ (b : Bool) (L : List V), L.Nodup → 25 ≤ L.length →
+      (∃ K : List V, K.Sublist L ∧ K.length = 4 ∧ Mono c b K) ∨
+      (∃ K : List V, K.Sublist L ∧ K.length = 5 ∧ Mono c (!b) K))
+    (L : List V) (hn : L.Nodup) (hL : 50 ≤ L.length) :
+    ∃ (b : Bool) (K : List V), K.Sublist L ∧ K.length = 5 ∧ Mono c b K := by
+  cases L with
+  | nil => simp at hL
+  | cons v T =>
+    have hT : T.Nodup := (List.nodup_cons.mp hn).2
+    have hlen : 49 ≤ T.length := by
+      simp only [List.length_cons] at hL
+      omega
+    have key : ∀ (b : Bool) (p : V → Bool),
+        (∀ x, p x = true → c v x = b) → 25 ≤ (T.filter p).length →
+        ∃ (b : Bool) (K : List V),
+          K.Sublist (v :: T) ∧ K.length = 5 ∧ Mono c b K := by
+      intro b p hp hb
+      have hsub : (T.filter p).Sublist T := by
+        first
+          | exact List.filter_sublist
+          | exact List.filter_sublist _
+      have hnd : (T.filter p).Nodup := List.Pairwise.sublist hsub hT
+      rcases H b _ hnd hb with ⟨K, hs, hl, hm⟩ | ⟨K, hs, hl, hm⟩
+      · refine ⟨b, v :: K, List.cons_sublist_cons.mpr (hs.trans hsub), ?_, ?_⟩
+        · simp [hl]
+        · unfold Mono
+          exact List.pairwise_cons.mpr
+            ⟨fun x hx => hp x (List.mem_filter.mp (hs.subset hx)).2, hm⟩
+      · exact ⟨!b, K, List.Sublist.cons _ (hs.trans hsub), hl, hm⟩
+    have hs := filter_split (c v) T
+    by_cases h : 25 ≤ (T.filter (c v)).length
+    · exact key true (c v) (fun x hx => hx) h
+    · exact key false (fun x => !c v x) (fun x hx => by simpa using hx)
+        (by omega)
+
+#print axioms ramsey_step

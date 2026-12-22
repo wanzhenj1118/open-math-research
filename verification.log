@@ -1,0 +1,16 @@
+K5 blue-edge histogram: [(1, 5779), (2, 30216), (3, 96581), (4, 189444), (5, 225526), (6, 176657), (7, 90810), (8, 29227), (9, 6428)]
+Checked 850668 five-sets; zero monochromatic K5.
+Ramsey/ConsecutiveDifferences/Paley17.lean
+'paley17_no_mono_K4' does not depend on any axioms
+Ramsey/R55LowerBound/Coloring42.lean
+'flips_ok' depends on axioms: [propext, Quot.sound]
+Ramsey/R55UpperBound/RamseyStep.lean
+Ramsey/R55UpperBound/RamseyStep.lean:11:28: warning: This simp argument is unused:
+  List.filter_cons
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [h]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'ramsey_step' depends on axioms: [propext, Quot.sound]
+All three Lean excerpts compiled.
