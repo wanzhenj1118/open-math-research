@@ -1,6 +1,10 @@
 # Open Math Research
 
-开放数学问题的研究记录与可复现验证。首批材料来自 Claude Opus 5.6（High）闭卷测试，题目选自 [Left to Solve](https://lefttosolve.com/)。**这里只验证了部分结果，并未解决两个原问题。**
+开放数学问题的研究记录与可复现验证。首批材料来自 Claude Opus 5.6（High）闭卷测试，题目选自 [Left to Solve](https://lefttosolve.com/)。**这里只验证了部分结果，并未解决所列开放问题。**
+
+## [优美树标号 · Graceful Trees](GracefulTrees/README.md)
+
+Mistral 5 Flash、Muse Ember 1.1 和 DeepSeek V4.1 Flash 1214 的独立研究稿与复核记录。三者分别构造了龙虾树的无穷子族；Mistral 还给出[任意非平凡树的 $2m-1$ 标号上界](GracefulTrees/mistral-5-flash/General/Research.md)，保留顶点单射与边差互异。运行 `python3 GracefulTrees/verify.py` 复核构造和十份 Lean 子引理。
 
 ## 优先研究项：[mo-500021](https://lefttosolve.com/api/problems/mo-500021) · 未解决
 
@@ -20,7 +24,7 @@ The strongest reproducible result here is an explicit colouring of the edges of 
 | [Lower bound for R(5,5)](Ramsey/R55LowerBound/Research.md) | Python exhaustively checks the 42-vertex witness. [Lean](Ramsey/R55LowerBound/Coloring42.lean) checks two properties of the edge flips. | The full lower bound is not formalized in Lean. |
 | [Upper-bound attempt](Ramsey/R55UpperBound/Research.md) | [Lean](Ramsey/R55UpperBound/RamseyStep.lean): a list-based Ramsey recursion giving the weaker upper bound 50 **assuming** the smaller Ramsey bound. | The historical target 48 was not reproduced. The proposed gluing computation was not run. |
 
-## Reproduce
+## Reproduce Ramsey checks
 
 Use Python 3.9+ (standard library only) and [elan](https://github.com/leanprover/elan) with Lean 4.36.0. From this directory:
 

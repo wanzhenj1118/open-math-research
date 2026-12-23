@@ -1,0 +1,71 @@
+mistral-5-flash
+spine 1..6, leaves 0..3 5460 fail=0
+matched pairs n=1..100 ordered edge/orientation checks 666600 fail=0
+three arms m=6..1000 995 fail=0
+rounds 4+5 (5: greedy; Flash postorder path only, not global injection) Prufer all labeled trees n=2..7 root=0 18248 fail=0
+mistral-5-flash/Bounds/Fixed.lean
+'alternating_pair_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'alternating_triple_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+mistral-5-flash/Caterpillar/Fixed.lean
+'caterpillar_interval_update' depends on axioms: [propext, Quot.sound]
+mistral-5-flash/General/Original.lean
+'rl_le' depends on axioms: [propext, Quot.sound]
+'rl_injective' depends on axioms: [propext, Quot.sound]
+'rl_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+mistral-5-flash/Lobster/Fixed.lean
+'lobster_core_arithmetic' does not depend on any axioms
+mistral-5-flash/Matching/Fixed.lean
+mistral-5-flash/Matching/Fixed.lean:28:36: warning: Variable name `hk` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hk
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+mistral-5-flash/Matching/Fixed.lean:37:35: warning: Variable name `hk` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hk
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'LobsterLift.evenLab_add_oddLab' depends on axioms: [propext, Quot.sound]
+'LobsterLift.evenLab_sub' depends on axioms: [propext, Quot.sound]
+'LobsterLift.oddLab_sub' depends on axioms: [propext, Quot.sound]
+'LobsterLift.evenLab_bounds' depends on axioms: [propext, Quot.sound]
+'LobsterLift.oddLab_bounds' depends on axioms: [propext, Quot.sound]
+'LobsterLift.oddLab_is_odd' depends on axioms: [propext, Quot.sound]
+muse-ember-1-1
+spine 1..6, leaves 0..3 5460 fail=0
+matched pairs n=1..100 ordered edge/orientation checks 666600 fail=0
+double branch k=2..1000 999 fail=0
+rounds 4+5 (5: greedy; Flash postorder path only, not global injection) Prufer all labeled trees n=2..7 root=0 18248 fail=0
+muse-ember-1-1/Caterpillar/Fixed.lean
+muse-ember-1-1/Caterpillar/Fixed.lean:3:49: warning: Variable name `ha` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _ha
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'caterpillar_interval_step' depends on axioms: [propext, Quot.sound]
+muse-ember-1-1/Lobster/Fixed.lean
+'key_diffs' depends on axioms: [propext, Quot.sound]
+muse-ember-1-1/Matching/Original.lean
+muse-ember-1-1/Matching/Original.lean:13:6: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+muse-ember-1-1/Matching/Original.lean:13:19: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+'psi_mixed' depends on axioms: [propext, Quot.sound]
+deepseek-v4-1-flash-1214
+{'1b': 431, '2': 34121, '3': 1000, '4b': 46234, '5b': 46234} counterexamples=0
+deepseek-v4-1-flash-1214/Caterpillar/Original.lean
+'nodup_map_succ' depends on axioms: [propext, Quot.sound]
+'nodup_append_single' depends on axioms: [propext]
+'good_append_max' depends on axioms: [propext, Quot.sound]
+'good_shift_zero' depends on axioms: [propext, Quot.sound]
+deepseek-v4-1-flash-1214/Lobster/Original.lean
+'GracefulLobster.baseDiffs_nodup' depends on axioms: [propext]
+'GracefulLobster.appended_labels_spec' depends on axioms: [propext, Quot.sound]
+All three construction checks and ten Lean excerpts passed.
