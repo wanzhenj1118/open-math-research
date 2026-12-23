@@ -4,7 +4,7 @@
 
 ## [优美树标号 · Graceful Trees](GracefulTrees/README.md)
 
-Mistral 5 Flash、Muse Ember 1.1 和 DeepSeek V4.1 Flash 1214 的独立研究稿与复核记录。三者分别构造了龙虾树的无穷子族；Mistral 还给出[任意非平凡树的 $2m-1$ 标号上界](GracefulTrees/mistral-5-flash/General/Research.md)，保留顶点单射与边差互异。运行 `python3 GracefulTrees/verify.py` 复核构造和十份 Lean 子引理。
+Gemini 4 Neon、Mistral 5 Flash、Muse Ember 1.1 和 DeepSeek V4.1 Flash 1214 的独立研究稿与复核记录。Neon 给出了[多块拼接的龙虾树无穷子族](GracefulTrees/gemini-4-neon/Lobster/Research.md)和[依赖直径的任意树标号上界](GracefulTrees/gemini-4-neon/General/Research.md)；Mistral 还给出[任意非平凡树的 $2m-1$ 标号上界](GracefulTrees/mistral-5-flash/General/Research.md)，保留顶点单射与边差互异。运行 `python3 GracefulTrees/verify.py` 复核构造和十四份 Lean 子引理。
 
 ## 优先研究项：[mo-500021](https://lefttosolve.com/api/problems/mo-500021) · 未解决
 
